@@ -1,0 +1,56 @@
+name: Kadikoy hava durumu hikayesi
+
+on:
+  schedule:
+    # 04:37 UTC = 07:37 Turkiye. Erken baslar, 08:00'i bekleyip paylasir.
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      paylas:
+        description: "Instagram'da da paylas (kapaliysa yalnizca gorsel uretilir)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: hava-hikayesi
+
+jobs:
+  hikaye:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gorseli olustur
+        run: ./gorsel-olustur.ps1 -Cikti hikaye.jpg
+
+      - name: Gorseli acik adrese koy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hikaye.jpg
+          git commit --allow-empty -m "Gunluk hava durumu gorseli"
+          if ($LASTEXITCODE) { exit 1 }
+          git push
+          if ($LASTEXITCODE) { exit 1 }
+          $sha = git rev-parse HEAD
+          "GORSEL_URL=https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$sha/hikaye.jpg" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Saat 08.00'i bekle
+        if: github.event_name == 'schedule'
+        run: |
+          $kalan = ([datetime]::UtcNow.Date.AddHours(5) - [datetime]::UtcNow).TotalSeconds
+          if ($kalan -gt 0) { Start-Sleep -Seconds ([int]$kalan) }
+
+      - name: Instagram'da paylas
+        if: github.event_name == 'schedule' || inputs.paylas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          if (-not $env:IG_TOKEN) { Write-Output "::warning::IG_TOKEN eklenmemis, hikaye paylasilmadi."; exit 0 }
+          ./hikaye-paylas.ps1 -GorselUrl $env:GORSEL_URL
