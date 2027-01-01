@@ -8,6 +8,7 @@ $api = 'https://graph.instagram.com/v27.0'
 $baslik = @{ Authorization = "Bearer $env:IG_TOKEN" }
 
 $hesap = Invoke-RestMethod "$api/me?fields=user_id,username" -Headers $baslik
+if ($hesap.data) { $hesap = @($hesap.data)[0] }
 if ($hesap.username -ne 'mutlunun_evleri') { throw "Beklenmeyen hesap: $($hesap.username). Paylaşılmadı." }
 
 $kap = Invoke-RestMethod "$api/$($hesap.user_id)/media" -Method Post -Headers $baslik -Body @{ image_url = $GorselUrl; media_type = 'STORIES' }
