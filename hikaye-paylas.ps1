@@ -4,14 +4,15 @@ param([Parameter(Mandatory)][string]$GorselUrl)
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 if (-not $env:IG_TOKEN) { throw 'IG_TOKEN tanımlı değil.' }
-$api = 'https://graph.instagram.com/v27.0'
+# Unified Login: istekler graph.facebook.com üzerinden, hesap kimliğiyle yapılır
+$api = 'https://graph.facebook.com/v27.0'
+$hesapId = '17841472884829608'   # mutlunun_evleri
 $baslik = @{ Authorization = "Bearer $env:IG_TOKEN" }
 
-$hesap = Invoke-RestMethod "$api/me?fields=user_id,username" -Headers $baslik
-if ($hesap.data) { $hesap = @($hesap.data)[0] }
+$hesap = Invoke-RestMethod "$api/$($hesapId)?fields=username" -Headers $baslik
 if ($hesap.username -ne 'mutlunun_evleri') { throw "Beklenmeyen hesap: $($hesap.username). Paylaşılmadı." }
 
-$kap = Invoke-RestMethod "$api/$($hesap.user_id)/media" -Method Post -Headers $baslik -Body @{ image_url = $GorselUrl; media_type = 'STORIES' }
+$kap = Invoke-RestMethod "$api/$hesapId/media" -Method Post -Headers $baslik -Body @{ image_url = $GorselUrl; media_type = 'STORIES' }
 
 $durum = ''
 foreach ($i in 1..10) {
@@ -22,5 +23,5 @@ foreach ($i in 1..10) {
 }
 if ($durum -ne 'FINISHED') { throw "Görsel zamanında hazır olmadı: $durum" }
 
-$sonuc = Invoke-RestMethod "$api/$($hesap.user_id)/media_publish" -Method Post -Headers $baslik -Body @{ creation_id = $kap.id }
+$sonuc = Invoke-RestMethod "$api/$hesapId/media_publish" -Method Post -Headers $baslik -Body @{ creation_id = $kap.id }
 Write-Output "Hikâye paylaşıldı. Kimlik: $($sonuc.id)"
