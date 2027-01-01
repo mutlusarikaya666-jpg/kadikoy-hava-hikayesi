@@ -1,0 +1,84 @@
+{
+  "oneriler": {
+    "firtina": [
+      "Bugün gök gürültülü. Planları eve alıp film açmanın tam günü.",
+      "Gök gürültüsü kapıda! Battaniye, kahve ve pencere kenarı yeter.",
+      "Bugün dışarısı hareketli. Evde güzel bir sofra kurmaya ne dersin?"
+    ],
+    "kar": [
+      "Kadıköy'de kar ihtimali var! Sıcak çikolatanı hazırla.",
+      "Kar yağarsa ilk fotoğrafı kim çekecek? Bizi etiketlemeyi unutma.",
+      "Kar havası var. Bugün evin en sıcak köşesi senin olsun."
+    ],
+    "yagmur": [
+      "Bugün yağmurlu. Bağdat Caddesi'ni izlerken sıcak bir şeyler içmeyi unutma.",
+      "Şemsiyeni al! Bir kafede cam kenarı bugün en güzel yer.",
+      "Yağmur sesi ve iyi bir kitap. Bugün başka plana gerek yok.",
+      "Yağmurlu günde çay mı, kahve mi? Cevabını bekliyorum.",
+      "Bugün yağmur var. Moda'da sıcak bir çorba iyi gider."
+    ],
+    "sis": [
+      "Kadıköy bugün sisli. Sahilde fotoğraf çekmek için harika bir gün.",
+      "Sisli bir gün. Vapur saatlerini kontrol etmeden çıkma.",
+      "Sis, deniz ve sıcak bir kahve. Bugünün üçlüsü hazır."
+    ],
+    "ruzgarli": [
+      "Bugün rüzgâr var. Sahil yerine caddede bir kahve molası iyi gider.",
+      "Rüzgârlı bir gün. Montunu al, Bağdat Caddesi'nde vitrin turuna çık.",
+      "Saçlar bugün rüzgâra emanet! Korunaklı bir kafe önerin var mı?",
+      "Rüzgârlı havada Moda'da kısa bir tur, ardından sıcak bir salep."
+    ],
+    "soguk": [
+      "Bugün hava oldukça soğuk. Evde kitap okumanın tam zamanı gibi.",
+      "Soğuk bir gün. Atkını al, caddede sıcak bir salep iç.",
+      "Bugün battaniye havası! Hangi diziyi önerirsin?",
+      "Hava soğuk, mutfak sıcak. Bugün fırında ne var?"
+    ],
+    "sicak": [
+      "Bugün çok sıcak! Sahil için akşam serinliğini bekle.",
+      "Sıcak bir gün. Suyunu yanına al, gölgeden yürü.",
+      "Bugün dondurma günü! Kadıköy'de en iyisi nerede?",
+      "Akşam Caddebostan Sahili'nde çimlere oturmak iyi gelecek."
+    ],
+    "sakin": [
+      "Hava açık ve rüzgârsız. Bugün kürek çekmeyi deneyebilirsin.",
+      "Deniz sakin, hava güzel. Caddebostan Sahili'nde yürüyüş zamanı.",
+      "Rüzgâr yok, güneş var. Bisikletle Fenerbahçe'ye uzanmaya ne dersin?",
+      "Böyle hava kaçmaz! Kahvaltını bugün deniz kenarında yap.",
+      "Bugün sahil seni çağırıyor. Yanına kimi alırsın?"
+    ],
+    "guzel": [
+      "Bu havada sahilde yürüyüş yapmak iyi olur. Caddebostan mı, Moda mı?",
+      "Bugün hava çok güzel. Bağdat Caddesi'nde uzun bir yürüyüşe ne dersin?",
+      "Fenerbahçe Parkı'nda bir çay molası bugün çok iyi gider.",
+      "Güzel hava, güzel plan! Bugün Kadıköy'de nereye gidiyorsun?",
+      "Göztepe Parkı'nda yürüyüş için güzel bir gün."
+    ],
+    "serin": [
+      "Serin ama keyifli bir gün. Caddede bir kahve molası ver.",
+      "Ceketini al, Moda sokaklarında kaybol.",
+      "Bulutlar bahane, sohbet şahane. Bugün kiminle kahve içiyorsun?",
+      "Kitapçı gezmek için güzel bir gün. Ne okuyorsun?"
+    ]
+  },
+  "cagrilar": {
+    "disarida": [
+      "Hava çok güzel, hadi Mutlu bize ev baksın!",
+      "Yürürken beğendiğin binayı bana yaz, araştırayım.",
+      "Bugün ev gezmek için güzel bir gün. Randevu için yaz!",
+      "Caddebostan mı, Suadiye mi? Mahalleni yaz, evini bulalım.",
+      "Gezerken hayalindeki sokağı bul, gerisini Mutlu'ya bırak.",
+      "Kahven benden, ev turu birlikte. Ne zaman müsaitsin?",
+      "Evinin değerini merak ediyorsan DEĞER yaz."
+    ],
+    "iceride": [
+      "Sen evinde keyfine bak, yeni evini Mutlu arasın!",
+      "Şu an evinde en çok neyi değiştirmek isterdin? Bana yaz.",
+      "Cam kenarı manzaran nasıl? Daha iyisini birlikte bulalım.",
+      "Evde mahsur kaldıysan belki de daha geniş bir ev zamanı!",
+      "Hayalindeki evi üç kelimeyle yaz, Mutlu arasın.",
+      "Sıcacık bir yuva arıyorsan bir mesaj yeter.",
+      "Evinin değerini merak ediyorsan DEĞER yaz."
+    ]
+  }
+}
