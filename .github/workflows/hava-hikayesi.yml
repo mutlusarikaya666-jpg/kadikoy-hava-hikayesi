@@ -2,8 +2,11 @@ name: Kadikoy hava durumu hikayesi
 
 on:
   schedule:
-    # 04:37 UTC = 07:37 Turkiye. Erken baslar, 08:00'i bekleyip paylasir.
-    - cron: '37 4 * * *'
+    # GitHub zamanlanmis calismalari geciktirebilir veya atlayabilir.
+    # Bu yuzden birden cok deneme var; gunde yalnizca biri paylasir.
+    # Turkiye saatiyle 06:07, 06:37, 07:07, 07:37, 08:07, 08:37, 09:22
+    - cron: '7,37 3,4,5 * * *'
+    - cron: '22 6 * * *'
   workflow_dispatch:
     inputs:
       paylas:
@@ -19,17 +22,37 @@ concurrency: hava-hikayesi
 jobs:
   hikaye:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     defaults:
       run:
         shell: powershell
     steps:
+      # Sirada bekleyen calisma da en guncel paylasim kaydini gorsun diye main alinir.
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Bugun paylasildi mi
+        id: kontrol
+        run: |
+          $bugun = [datetime]::UtcNow.AddHours(3).ToString('yyyy-MM-dd')
+          $son = if (Test-Path son-paylasim.txt) { (Get-Content son-paylasim.txt -Raw).Trim() } else { '' }
+          $devam = if ($son -eq $bugun) { 'hayir' } else { 'evet' }
+          Write-Output "Bugun: $bugun, son paylasim: $son, devam: $devam"
+          "devam=$devam" | Out-File $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Saat 08.00'i bekle
+        if: github.event_name == 'schedule' && steps.kontrol.outputs.devam == 'evet'
+        run: |
+          $kalan = ([datetime]::UtcNow.Date.AddHours(5) - [datetime]::UtcNow).TotalSeconds
+          if ($kalan -gt 0) { Start-Sleep -Seconds ([int]$kalan) }
 
       - name: Gorseli olustur
+        if: steps.kontrol.outputs.devam == 'evet'
         run: ./gorsel-olustur.ps1 -Cikti hikaye.jpg
 
       - name: Gorseli acik adrese koy
+        if: steps.kontrol.outputs.devam == 'evet'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,16 +64,21 @@ jobs:
           $sha = git rev-parse HEAD
           "GORSEL_URL=https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$sha/hikaye.jpg" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Saat 08.00'i bekle
-        if: github.event_name == 'schedule'
-        run: |
-          $kalan = ([datetime]::UtcNow.Date.AddHours(5) - [datetime]::UtcNow).TotalSeconds
-          if ($kalan -gt 0) { Start-Sleep -Seconds ([int]$kalan) }
-
       - name: Instagram'da paylas
-        if: github.event_name == 'schedule' || inputs.paylas
+        if: steps.kontrol.outputs.devam == 'evet' && (github.event_name == 'schedule' || inputs.paylas)
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
-          if (-not $env:IG_TOKEN) { Write-Output "::warning::IG_TOKEN eklenmemis, hikaye paylasilmadi."; exit 0 }
+          if (-not $env:IG_TOKEN) { Write-Output "::error::IG_TOKEN eklenmemis, hikaye paylasilmadi."; exit 1 }
           ./hikaye-paylas.ps1 -GorselUrl $env:GORSEL_URL
+
+      - name: Paylasimi kaydet
+        if: steps.kontrol.outputs.devam == 'evet' && (github.event_name == 'schedule' || inputs.paylas)
+        run: |
+          [datetime]::UtcNow.AddHours(3).ToString('yyyy-MM-dd') | Out-File son-paylasim.txt -Encoding ascii
+          git add son-paylasim.txt
+          git commit --allow-empty -m "Paylasim kaydi"
+          if ($LASTEXITCODE) { exit 1 }
+          git push
+          if ($LASTEXITCODE) { git pull --rebase; git push }
+          if ($LASTEXITCODE) { exit 1 }
